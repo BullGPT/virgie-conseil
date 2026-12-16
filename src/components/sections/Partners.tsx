@@ -1,6 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { SectionMarker } from "@/components/ui/SectionMarker";
-import { partners } from "@/content/site";
+import type { HomeContent } from "@/content/site";
 
 /**
  * Bloc « écosystème ». Il remplace le carrousel de logos partenaires :
@@ -8,7 +8,7 @@ import { partners } from "@/content/site";
  * empruntés desserviraient le cabinet. Le jour où de vrais logos existent,
  * ce bloc peut redevenir un carrousel.
  */
-export function Partners() {
+export function Partners({ content }: { content: HomeContent["partners"] }) {
   return (
     <section
       id="partenaires"
@@ -19,10 +19,10 @@ export function Partners() {
         <div className="flex flex-col items-center text-center">
           <SectionMarker className="mb-6" />
           <h2 id="partenaires-titre" className="max-w-[20ch] text-h2 text-ink">
-            {partners.title}
+            {content.title}
           </h2>
           <p className="mt-6 max-w-[62ch] text-body text-ink-soft">
-            {partners.body}
+            {content.body}
           </p>
         </div>
       </Container>

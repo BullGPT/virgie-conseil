@@ -2,9 +2,9 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { offer } from "@/content/site";
+import type { HomeContent } from "@/content/site";
 
-export function Offer() {
+export function Offer({ content }: { content: HomeContent["offer"] }) {
   return (
     <section
       id="offre"
@@ -14,12 +14,12 @@ export function Offer() {
       <Container>
         <SectionHeading
           id="offre-titre"
-          title={offer.title}
-          intro={offer.intro}
+          title={content.title}
+          intro={content.intro}
         />
 
         <ul className="mt-14 grid gap-6 md:grid-cols-3">
-          {offer.cards.map((card) => (
+          {content.cards.map((card) => (
             <li key={card.title}>
               <Card className="flex h-full flex-col items-center p-8 text-center">
                 <Image
