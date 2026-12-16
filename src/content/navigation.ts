@@ -1,29 +1,34 @@
 export type NavLink = {
   label: string;
   /**
-   * Ancre vers une section de l'accueil, au format `/#id`. Le préfixe `/`
-   * permet au lien de fonctionner depuis n'importe quelle page : on revient
-   * à l'accueil puis on descend jusqu'à la section.
+   * Page, ou ancre vers une section d'une page de profil (`/tpe-pme#offre`).
    */
   href: string;
 };
 
 /**
- * Navigation principale. Chaque entrée fait défiler la page jusqu'à la
- * section correspondante de l'accueil ; les `id` sont posés sur les
- * balises <section> des composants de src/components/sections.
+ * Navigation principale, calée sur le profil du visiteur : les ancres mènent
+ * aux sections de sa page. Sans profil connu (arrivée directe sur une page
+ * commune), « Accueil » ramène à la question d'entrée.
  */
-export const mainNav: NavLink[] = [
-  { label: "Accueil", href: "/#accueil" },
-  { label: "À propos", href: "/a-propos" },
-  { label: "Notre démarche", href: "/#savoir-faire" },
-  { label: "FAQ", href: "/#besoins" },
-];
+export const navFor = (base: string | undefined): NavLink[] =>
+  base === undefined
+    ? [
+        { label: "Accueil", href: "/" },
+        { label: "À propos", href: "/a-propos" },
+      ]
+    : [
+        { label: "Accueil", href: `${base}#accueil` },
+        { label: "À propos", href: "/a-propos" },
+        { label: "Notre démarche", href: `${base}#savoir-faire` },
+        { label: "FAQ", href: `${base}#besoins` },
+      ];
 
 /** CTA du header : pilule bleue pleine, toujours à droite. */
 export const headerCta = {
   label: "Nous contacter",
-  href: "/#contact",
+  /** La page À propos porte elle aussi l'encart de contact. */
+  hrefFor: (base: string | undefined) => `${base ?? "/a-propos"}#contact`,
 };
 
 /** Unique bouton du pied de page. */
