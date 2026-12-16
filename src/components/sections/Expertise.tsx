@@ -2,9 +2,9 @@ import { Container } from "@/components/layout/Container";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { expertise } from "@/content/site";
+import type { HomeContent } from "@/content/site";
 
-export function Expertise() {
+export function Expertise({ content }: { content: HomeContent["expertise"] }) {
   return (
     <section
       id="savoir-faire"
@@ -14,12 +14,12 @@ export function Expertise() {
       <Container>
         <SectionHeading
           id="savoir-faire-titre"
-          title={expertise.title}
-          intro={expertise.intro}
+          title={content.title}
+          intro={content.intro}
         />
 
         <ul className="mt-14 grid gap-6 md:grid-cols-2">
-          {expertise.cards.map((card) => (
+          {content.cards.map((card) => (
             <li key={card.title}>
               <Card className="flex h-full gap-5 p-8">
                 <Icon name={card.icon} className="size-10 shrink-0 text-signal" />

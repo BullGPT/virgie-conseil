@@ -2,9 +2,9 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Accordion } from "@/components/ui/Accordion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { needs } from "@/content/site";
+import type { HomeContent } from "@/content/site";
 
-export function Needs() {
+export function Needs({ content }: { content: HomeContent["needs"] }) {
   return (
     <section
       id="besoins"
@@ -18,10 +18,10 @@ export function Needs() {
               Plus de forme organique derrière — le visuel a déjà la sienne. */}
           <div className="mx-auto w-full max-w-[480px] lg:max-w-none">
             <Image
-              src={needs.image.src}
-              alt={needs.image.alt}
-              width={needs.image.width}
-              height={needs.image.height}
+              src={content.image.src}
+              alt={content.image.alt}
+              width={content.image.width}
+              height={content.image.height}
               sizes="(min-width: 1024px) 42vw, 90vw"
               className="h-auto w-full rounded-2xl border border-line object-cover"
             />
@@ -30,10 +30,10 @@ export function Needs() {
           <div>
             <SectionHeading
               id="besoins-titre"
-              title={needs.title}
-              intro={needs.intro}
+              title={content.title}
+              intro={content.intro}
             />
-            <Accordion items={needs.items} defaultOpen={0} className="mt-10" />
+            <Accordion items={content.items} defaultOpen={0} className="mt-10" />
           </div>
         </div>
       </Container>

@@ -41,7 +41,9 @@ export type IconName =
   | "scale"
   | "users"
   | "landmark"
-  | "file-text";
+  | "file-text"
+  | "wallet"
+  | "hand-coins";
 
 export type Post = {
   slug: string;
@@ -61,9 +63,9 @@ export type Post = {
 export const brand = {
   name: "Vigie",
   /** Complète le nom dans le title : « Vigie — <tagline> ». */
-  tagline: "Direction financière externalisée pour les libéraux de santé",
+  tagline: "Direction financière externalisée",
   description:
-    "Vigie accompagne les professionnels libéraux de santé dans le pilotage financier de leur activité : trésorerie, charges, structuration. Audit initial gratuit.",
+    "Vigie accompagne les dirigeants de TPE et PME et les professionnels libéraux de santé dans le pilotage financier de leur activité. Audit initial gratuit.",
   /** URL canonique de production, sans slash final. */
   url: "https://www.cabinet-vigie.fr",
   email: "ernst.maxime@cabinet-vigie.fr",
@@ -74,9 +76,8 @@ export const brand = {
     city: "Lauw",
     country: "France",
   },
-  /** [TODO] Comptes non fournis. Retirer les entrées inutilisées. */
   socials: [
-    { label: "LinkedIn", href: "[TODO] URL LinkedIn", icon: "linkedin" as const },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/maxime-ernst-vigie", icon: "linkedin" as const },
   ],
 };
 
@@ -89,8 +90,8 @@ export const hero = {
   /** Signature du cabinet. À ne pas modifier. */
   title: "Vous soignez. Nous veillons sur vos chiffres.",
   body: "Vigie accompagne les professionnels libéraux de santé dans le pilotage financier de leur activité. Trésorerie, charges, structure d'exercice, préparation de la retraite : le rôle d'un directeur financier, sans le coût d'un poste salarié. Nous ne vendons aucun produit et ne percevons aucune commission d'un tiers.",
-  primaryCta: { label: "Demander un audit", href: "/#contact" } satisfies Cta,
-  secondaryCta: { label: "Notre démarche", href: "/#savoir-faire" } satisfies Cta,
+  primaryCta: { label: "Demander un audit", href: "/liberaux-sante#contact" } satisfies Cta,
+  secondaryCta: { label: "Notre démarche", href: "/liberaux-sante#savoir-faire" } satisfies Cta,
 };
 
 /* -------------------------------------------------------------------------- */
@@ -317,8 +318,8 @@ export const expertise = {
   cards: [
     {
       icon: "shield-check" as IconName,
-      title: "Une seule spécialité",
-      body: "Nous n'accompagnons que des professionnels libéraux de santé. Cotisations, conventionnement, formes d'exercice, régimes de retraite : ce sont des mécaniques particulières, que l'on maîtrise en s'y consacrant entièrement plutôt qu'en les traitant occasionnellement.",
+      title: "Une pratique dédiée",
+      body: "Les professionnels libéraux de santé ont chez nous un accompagnement qui leur est propre. Cotisations, conventionnement, formes d'exercice, régimes de retraite : ce sont des mécaniques particulières, que l'on maîtrise en s'y consacrant pleinement plutôt qu'en les traitant occasionnellement.",
     },
     {
       icon: "scale" as IconName,
@@ -361,6 +362,55 @@ export const parentCompany = {
   titleLines: ["Vous soignez vos patients.", "Nous veillons sur vos chiffres."],
   body: "J'ai grandi avec un père professionnel libéral de santé. J'ai vu les questions qu'il se posait le soir, une fois la tournée terminée, et les décisions prises faute de temps ou d'interlocuteur. Aujourd'hui encore en poste dans un établissement de santé, je côtoie quotidiennement des soignants. Vigie est né d'une conviction simple : votre activité mérite le même pilotage financier qu'une entreprise, sans que vous ayez à devenir gestionnaire.",
   cta: { label: "Découvrir le cabinet", href: "/a-propos" } satisfies Cta,
+};
+
+/* -------------------------------------------------------------------------- */
+/* Page de profil                                                              */
+/* -------------------------------------------------------------------------- */
+
+/** Contenu complet d'une page de profil. Chaque profil fournit le sien. */
+export type HomeContent = {
+  hero: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    primaryCta: Cta;
+    secondaryCta: Cta;
+  };
+  solutions: {
+    title: string;
+    /** Chaque domaine porte soit une illustration, soit une icône de trait. */
+    cards: { title: string; description: string; image?: ImageSlot; icon?: IconName }[];
+  };
+  offer: {
+    title: string;
+    intro: string[];
+    cards: { title: string; body: string; image: ImageSlot }[];
+  };
+  needs: {
+    title: string;
+    intro: string;
+    image: ImageSlot;
+    items: { question: string; answer: string }[];
+  };
+  expertise: {
+    title: string;
+    intro: string;
+    cards: { icon: IconName; title: string; body: string }[];
+  };
+  partners: { title: string; body: string };
+  parentCompany: { titleLines: string[]; body: string; cta: Cta };
+};
+
+/** Page des professionnels libéraux de santé. */
+export const liberauxSante: HomeContent = {
+  hero,
+  solutions,
+  offer,
+  needs,
+  expertise,
+  partners,
+  parentCompany,
 };
 
 /* -------------------------------------------------------------------------- */
@@ -470,10 +520,10 @@ export const pages = {
   about: {
     eyebrow: "Le cabinet",
     title: "Un cabinet, une conviction",
-    lead: "Vigie est né d'un constat simple : les professionnels libéraux de santé dirigent une entreprise sans en avoir les moyens. Pas de directeur financier, pas de tableau de bord, pas d'interlocuteur qui regarde l'ensemble. Le cabinet existe pour occuper cette place, aux côtés de leurs conseils habituels.",
-    metaTitle: "À propos — Cabinet Vigie, conseil aux libéraux de santé",
+    lead: "Vigie est né d'un constat simple : les professionnels libéraux de santé, comme les dirigeants de TPE et de PME, pilotent une entreprise sans en avoir les moyens. Pas de directeur financier, pas de tableau de bord, pas d'interlocuteur qui regarde l'ensemble. Le cabinet existe pour occuper cette place, aux côtés de leurs conseils habituels.",
+    metaTitle: "À propos — Cabinet Vigie, direction financière externalisée",
     metaDescription:
-      "Cabinet Vigie accompagne les professionnels libéraux de santé dans le pilotage financier de leur activité. Basé en Alsace, intervention dans toute la France.",
+      "Cabinet Vigie accompagne les TPE, les PME et les professionnels libéraux de santé dans leur pilotage financier. Basé en Alsace, intervention dans toute la France.",
     sections: [
       {
         title: "Ancrés en Alsace, disponibles partout",

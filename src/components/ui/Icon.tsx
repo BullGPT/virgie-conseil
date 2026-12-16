@@ -1,12 +1,14 @@
 import {
   Compass,
   FileText,
+  HandCoins,
   Handshake,
   Landmark,
   LineChart,
   Scale,
   ShieldCheck,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/content/site";
@@ -25,6 +27,8 @@ const icons: Record<IconName, LucideIcon> = {
   users: Users,
   landmark: Landmark,
   "file-text": FileText,
+  wallet: Wallet,
+  "hand-coins": HandCoins,
 };
 
 export function Icon({

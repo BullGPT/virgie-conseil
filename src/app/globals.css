@@ -15,6 +15,9 @@
      (plein vs. contour), plus par la couleur. */
   --color-ink: #10254f;
   --color-ink-soft: #4a5a78;
+  /* Bleu classique des grands aplats : carrés d'entrée, bandeau, pastilles. */
+  --color-brand: #1a62b3;
+  --color-brand-600: #15508f;
   --color-signal: #2f6bf6;
   --color-signal-050: #edf3ff;
   /* Gris clair des sections alternées (anciennement le beige « sand »). */
