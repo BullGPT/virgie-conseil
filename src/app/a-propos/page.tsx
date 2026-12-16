@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionMarker } from "@/components/ui/SectionMarker";
 import { pages } from "@/content/site";
@@ -76,6 +77,8 @@ export default function AboutPage() {
           </section>
         );
       })}
+
+      <ContactSection />
     </>
   );
 }
