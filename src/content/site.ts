@@ -65,7 +65,7 @@ export const brand = {
   /** Complète le nom dans le title : « Vigie — <tagline> ». */
   tagline: "Direction financière externalisée",
   description:
-    "Vigie accompagne les dirigeants de TPE et PME et les professionnels libéraux de santé dans le pilotage financier de leur activité. Audit initial gratuit.",
+    "Vigie accompagne les dirigeants de TPE et PME et les professionnels libéraux de santé dans le pilotage financier de leur activité. Premier diagnostic gratuit.",
   /** URL canonique de production, sans slash final. */
   url: "https://www.cabinet-vigie.fr",
   email: "ernst.maxime@cabinet-vigie.fr",
@@ -82,335 +82,249 @@ export const brand = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* 1. Accueil                                                                  */
-/* -------------------------------------------------------------------------- */
-
-export const hero = {
-  eyebrow: "Direction financière externalisée",
-  /** Signature du cabinet. À ne pas modifier. */
-  title: "Vous soignez. Nous veillons sur vos chiffres.",
-  body: "Vigie accompagne les professionnels libéraux de santé dans le pilotage financier de leur activité. Trésorerie, charges, structure d'exercice, préparation de la retraite : le rôle d'un directeur financier, sans le coût d'un poste salarié. Nous ne vendons aucun produit et ne percevons aucune commission d'un tiers.",
-  primaryCta: { label: "Demander un audit", href: "/liberaux-sante#contact" } satisfies Cta,
-  secondaryCta: { label: "Notre démarche", href: "/liberaux-sante#savoir-faire" } satisfies Cta,
-};
-
-/* -------------------------------------------------------------------------- */
-/* 2. Domaines d'intervention                                                  */
-/* -------------------------------------------------------------------------- */
-
-export const solutions = {
-  /**
-   * Titre non affiché : la bande n'a pas de titre visible, il sert d'étiquette
-   * aux lecteurs d'écran. Le passer en visible si la mise en page évolue.
-   */
-  title: "Nos domaines d'intervention",
-  /**
-   * 4 items exactement, sur une seule ligne en desktop.
-   * Les illustrations sont carrées (1254 × 1254) et affichées en entier.
-   * `alt` est vide car le titre juste en dessous nomme déjà le dessin.
-   */
-  cards: [
-    {
-      title: "Fiscalité",
-      description:
-        "Analyse comparative des formes d'exercice, structure de rémunération, charges déductibles. Chiffrage précis, mise en œuvre avec votre expert-comptable.",
-      image: {
-        src: "/solutions/fiscalite.png",
-        alt: "",
-        width: 1254,
-        height: 1254,
-      } satisfies ImageSlot,
-    },
-    {
-      /* Cantonné au patrimoine professionnel : ne pas élargir aux placements
-         ni à l'assurance-vie, qui relèvent d'activités réglementées. */
-      title: "Patrimoine",
-      description:
-        "Immobilier professionnel, détention des murs, structuration de votre activité. Analyse chiffrée, actes confiés à votre notaire ou avocat.",
-      image: {
-        src: "/solutions/patrimoine.png",
-        alt: "",
-        width: 1254,
-        height: 1254,
-      } satisfies ImageSlot,
-    },
-    {
-      title: "Retraite",
-      description:
-        "Simulation de vos droits, estimation de l'écart avec vos besoins futurs, plan de comblage chiffré et progressif.",
-      image: {
-        src: "/solutions/retraite.png",
-        alt: "",
-        width: 1254,
-        height: 1254,
-      } satisfies ImageSlot,
-    },
-    {
-      title: "Trésorerie",
-      description:
-        "Plan sur douze mois glissants, lissage des cotisations, provisionnement mensuel. Fin des mauvaises surprises de fin d'année.",
-      image: {
-        src: "/solutions/tresorerie.png",
-        alt: "",
-        width: 1254,
-        height: 1254,
-      } satisfies ImageSlot,
-    },
-  ],
-};
-
-/* -------------------------------------------------------------------------- */
-/* 3. Formats d'intervention                                                   */
-/* -------------------------------------------------------------------------- */
-
-export const offer = {
-  title: "Trois façons de travailler ensemble",
-  intro: [
-    "Chaque cabinet a ses contraintes. Un praticien qui s'installe n'a pas les mêmes besoins qu'un cabinet établi depuis quinze ans. Nos interventions s'adaptent à votre situation, à votre disponibilité et au niveau d'accompagnement que vous souhaitez.",
-    "Dans tous les cas, la relation commence par un audit initial gratuit. Vous savez ce que nous avons identifié et ce que cela représente avant de vous engager. Si nous ne trouvons rien d'utile, nous vous le disons.",
-  ],
-  cards: [
-    {
-      title: "Audit initial",
-      body: "Un état des lieux complet de votre situation financière. Analyse de vos charges, de votre structure et de vos échéances. Restitution chiffrée sous trois semaines. Gratuit et sans engagement.",
-      image: {
-        src: "/offre/audit.png",
-        alt: "",
-        width: 383,
-        height: 383,
-      } satisfies ImageSlot,
-    },
-    {
-      title: "Accompagnement annuel",
-      body: "Un suivi continu sur l'année : tableaux de bord, plan de trésorerie, points réguliers et arbitrages. Nous coordonnons vos interlocuteurs et préparons vos décisions importantes.",
-      image: {
-        src: "/offre/accompagnement.png",
-        alt: "",
-        width: 383,
-        height: 383,
-      } satisfies ImageSlot,
-    },
-    {
-      title: "Mission ponctuelle",
-      body: "Une question précise, une décision à prendre : installation, achat de murs, association, recrutement. Nous intervenons sur un périmètre défini, avec un livrable et un délai.",
-      image: {
-        src: "/offre/mission.png",
-        alt: "",
-        width: 383,
-        height: 383,
-      } satisfies ImageSlot,
-    },
-  ],
-};
-
-/* -------------------------------------------------------------------------- */
-/* 4. Questions fréquentes                                                     */
-/* -------------------------------------------------------------------------- */
-
-export const needs = {
-  title: "Les questions que vous vous posez",
-  intro:
-    "Nous intervenons dans un environnement où beaucoup de praticiens ont déjà été démarchés, parfois maladroitement. Voici, sans détour, les réponses aux questions qui reviennent le plus souvent lors d'un premier échange.",
-  /* Illustration décorative : elle porte le mot « FAQ », que le titre de
-     section dit déjà. `alt` vide pour ne pas le faire lire deux fois. */
-  image: {
-    src: "/faq.png",
-    alt: "",
-    width: 1536,
-    height: 1024,
-  } satisfies ImageSlot,
-  /**
-   * 7 questions, classées par ordre d'importance. Le premier item est ouvert
-   * par défaut. Pour alléger, ne garder que les quatre premières — mais
-   * conserver la septième, qui délimite par écrit le périmètre du cabinet.
-   */
-  items: [
-    {
-      question: "J'ai déjà un expert-comptable",
-      answer:
-        "C'est indispensable, et nous ne le remplaçons pas. Votre expert-comptable tient vos comptes, établit votre bilan et vos déclarations : c'est son métier et il en a le monopole. Le nôtre commence après. Lire ces chiffres, les projeter, préparer vos décisions et coordonner vos interlocuteurs. Nous travaillons avec lui, jamais à sa place.",
-    },
-    {
-      question: "Combien coûte un accompagnement ?",
-      answer:
-        "Nos honoraires dépendent de la taille de votre cabinet et du niveau d'accompagnement. Ils sont fixés à l'avance, par écrit, avant toute intervention. À titre indicatif, un accompagnement annuel se situe entre mille et huit mille euros selon les situations. Ces honoraires sont déductibles de votre résultat professionnel.",
-    },
-    {
-      question: "Comment êtes-vous rémunéré ?",
-      answer:
-        "Uniquement par nos clients. Nous ne vendons aucun produit financier ou d'assurance, nous ne percevons aucune commission, aucune rétrocession, aucun apport d'affaires de la part d'un tiers. Personne d'autre que vous ne nous paie. C'est ce qui garantit que nos recommandations ne servent que votre intérêt.",
-    },
-    {
-      question: "Comment se déroule une intervention ?",
-      answer:
-        "En deux temps. D'abord un diagnostic : nous réunissons vos éléments, nous analysons, nous vous restituons un document chiffré et hiérarchisé. Ensuite seulement la mise en œuvre, avec les professionnels habilités selon les sujets — votre expert-comptable, un avocat, un notaire. Vous décidez à chaque étape.",
-    },
-    {
-      question: "Je n'ai pas le temps",
-      answer:
-        "C'est précisément la raison d'être du cabinet. L'audit initial demande une heure d'échange et la transmission de documents que vous possédez déjà. Ensuite, le travail est de notre côté. Nos clients consacrent en moyenne trois à quatre heures par an à leur pilotage financier. Nous nous occupons du reste.",
-    },
-    {
-      question: "Je viens de m'installer",
-      answer:
-        "C'est le meilleur moment. Les choix faits en début d'exercice — forme juridique, structure de rémunération, protection sociale — vous suivent pendant des années. Les corriger plus tard coûte du temps et de l'argent. Nous accompagnons les praticiens dès l'installation, avec un format allégé et adapté.",
-    },
-    {
-      /* Question la plus importante du site : elle délimite le périmètre du
-         cabinet par écrit. Ne pas la supprimer, même en allégeant la FAQ. */
-      question: "Que ne faites-vous pas ?",
-      answer:
-        "Nous ne tenons pas votre comptabilité, nous ne rédigeons pas d'actes juridiques et nous ne commercialisons aucun placement ni contrat d'assurance. Ces activités relèvent de professions réglementées et de nos partenaires. Notre métier est le pilotage financier de votre activité et la coordination de vos interlocuteurs.",
-    },
-  ],
-};
-
-/* -------------------------------------------------------------------------- */
-/* 5. Contact                                                                  */
-/* -------------------------------------------------------------------------- */
-
-export const contactSection = {
-  title: "Contactez-nous",
-  /* Seule la première proposition s'écarte du document : elle renvoyait au
-     formulaire, remplacé par un contact direct. La suite est conservée. */
-  subtitle:
-    "Écrivez-nous ou appelez-nous. Nous revenons vers vous sous quarante-huit heures pour convenir d'un premier échange, sans engagement de votre part.",
-  emailLabel: "Par email",
-  phoneLabel: "Par téléphone",
-};
-
-/**
- * Libellés du formulaire de contact. Partagés par l'encart de l'accueil et
- * par la page /contact : un seul endroit à modifier.
- */
-export const contactForm = {
-  firstName: "Prénom",
-  lastName: "Nom",
-  email: "Email professionnel",
-  phone: "Téléphone",
-  message: "Votre situation",
-  messageHint:
-    "Votre profession, votre mode d'exercice, et ce sur quoi vous souhaitez être accompagné.",
-  optionalSuffix: "(facultatif)",
-  submitLabel: "Envoyer ma demande",
-  consent:
-    "Vos informations sont utilisées uniquement pour répondre à votre demande. Elles ne sont ni cédées ni exploitées à des fins commerciales.",
-  /* Messages d'état de l'interface : non couverts par le document, rédigés
-     ici pour rester cohérents avec la promesse de réponse sous 48 heures. */
-  sendingLabel: "Envoi en cours",
-  success:
-    "Votre demande est bien envoyée. Nous revenons vers vous sous quarante-huit heures.",
-  errorSend:
-    "L'envoi a échoué. Réessayez dans un instant, ou écrivez-nous directement à ernst.maxime@cabinet-vigie.fr.",
-  errorRequired: "Champ obligatoire",
-  errorEmail: "Adresse email invalide",
-  errorTooLong: "Texte trop long",
-};
-
-/* -------------------------------------------------------------------------- */
-/* 6. Notre démarche                                                           */
-/* -------------------------------------------------------------------------- */
-
-export const expertise = {
-  title: "Notre démarche",
-  intro:
-    "Quatre principes guident chacune de nos interventions. Ils expliquent pourquoi des praticiens déjà entourés d'un expert-comptable, d'un banquier et d'un assureur trouvent une utilité à travailler avec un cabinet comme le nôtre.",
-  cards: [
-    {
-      icon: "shield-check" as IconName,
-      title: "Une pratique dédiée",
-      body: "Les professionnels libéraux de santé ont chez nous un accompagnement qui leur est propre. Cotisations, conventionnement, formes d'exercice, régimes de retraite : ce sont des mécaniques particulières, que l'on maîtrise en s'y consacrant pleinement plutôt qu'en les traitant occasionnellement.",
-    },
-    {
-      icon: "scale" as IconName,
-      title: "Indépendance complète",
-      body: "Aucun produit vendu, aucune commission perçue d'un tiers, aucun partenariat rémunéré. Nos honoraires viennent exclusivement de nos clients. Nos recommandations n'ont donc pas d'autre objectif que l'amélioration de votre situation.",
-    },
-    {
-      icon: "compass" as IconName,
-      title: "Une vision d'ensemble",
-      body: "Votre comptable connaît vos comptes, votre banquier vos financements, votre assureur vos contrats. Personne ne rapproche ces éléments. C'est exactement ce que nous faisons : relier, arbitrer, et vous présenter une lecture cohérente de votre situation.",
-    },
-    {
-      icon: "line-chart" as IconName,
-      title: "Des chiffres, pas des intuitions",
-      body: "Grille d'analyse des charges, plan de trésorerie glissant, comparateur de formes d'exercice : chaque recommandation repose sur un chiffrage que nous vous remettons. Vous pouvez le vérifier, le contester et le conserver.",
-    },
-  ],
-};
-
-/* -------------------------------------------------------------------------- */
-/* 7. Écosystème                                                               */
+/* Pages de profil                                                             */
 /* -------------------------------------------------------------------------- */
 
 /**
- * Remplace le carrousel de logos partenaires : aucun partenaire n'est signé
- * à ce jour, des cases vides ou des logos empruntés desserviraient le
- * cabinet. À reconvertir en carrousel le jour où de vrais logos existent.
+ * Contenu d'une page de profil. Pages volontairement courtes : elles se
+ * lisent surtout sur téléphone. Le détail vit sur /notre-demarche et
+ * /a-propos, les questions du formulaire dans content/forms.ts.
  */
-export const partners = {
-  title: "Un écosystème de professionnels",
-  body: "Nous n'intervenons jamais seuls. Selon les sujets, nous travaillons avec votre expert-comptable, un avocat fiscaliste, un notaire ou votre banque. Chacun exerce son métier dans son périmètre ; notre rôle est de faire circuler l'information entre eux et de préparer vos décisions.",
-};
-
-/* -------------------------------------------------------------------------- */
-/* 8. Bloc de clôture                                                          */
-/* -------------------------------------------------------------------------- */
-
-export const parentCompany = {
-  /** Le titre est rendu sur 2 lignes : une entrée de tableau par ligne. */
-  titleLines: ["Vous soignez vos patients.", "Nous veillons sur vos chiffres."],
-  body: "J'ai grandi avec un père professionnel libéral de santé. J'ai vu les questions qu'il se posait le soir, une fois la tournée terminée, et les décisions prises faute de temps ou d'interlocuteur. Aujourd'hui encore en poste dans un établissement de santé, je côtoie quotidiennement des soignants. Vigie est né d'une conviction simple : votre activité mérite le même pilotage financier qu'une entreprise, sans que vous ayez à devenir gestionnaire.",
-  cta: { label: "Découvrir le cabinet", href: "/a-propos" } satisfies Cta,
-};
-
-/* -------------------------------------------------------------------------- */
-/* Page de profil                                                              */
-/* -------------------------------------------------------------------------- */
-
-/** Contenu complet d'une page de profil. Chaque profil fournit le sien. */
 export type HomeContent = {
   hero: {
     eyebrow: string;
     title: string;
     body: string;
+    /** Phrase d'indépendance, sous les boutons. */
+    note: string;
     primaryCta: Cta;
     secondaryCta: Cta;
   };
   solutions: {
     title: string;
-    /** Chaque domaine porte soit une illustration, soit une icône de trait. */
-    cards: { title: string; description: string; image?: ImageSlot; icon?: IconName }[];
+    cards: { title: string; description: string; icon: IconName }[];
   };
-  offer: {
+  steps: {
     title: string;
-    intro: string[];
-    cards: { title: string; body: string; image: ImageSlot }[];
+    items: { title: string; body: string }[];
+    link: Cta;
+  };
+  /** L'histoire du fondateur, à la première personne. */
+  story: { titleLines: string[]; body: string[]; cta: Cta };
+  /** Schéma : le client, Vigie, puis les professionnels coordonnés. */
+  network: {
+    title: string;
+    client: { title: string; body: string };
+    vigie: string;
+    partners: { title: string; body: string; icon: IconName }[];
   };
   needs: {
     title: string;
-    intro: string;
-    image: ImageSlot;
     items: { question: string; answer: string }[];
   };
-  expertise: {
-    title: string;
-    intro: string;
-    cards: { icon: IconName; title: string; body: string }[];
-  };
-  partners: { title: string; body: string };
-  parentCompany: { titleLines: string[]; body: string; cta: Cta };
 };
+
+/** Phrase délibérément répétée sur les deux pages. Ne pas la reformuler. */
+export const independence =
+  "Nous ne vendons aucun produit et ne percevons aucune commission d'un tiers.";
+
+/** Le fondateur, tel qu'il apparaît en haut de chaque page de profil. */
+export const founder = {
+  name: "Maxime Ernst",
+  role: "Fondateur de Vigie",
+  image: {
+    src: "/maxime-ernst-detoure.webp",
+    alt: "Portrait de Maxime Ernst, fondateur du cabinet Vigie.",
+    width: 900,
+    height: 889,
+  } satisfies ImageSlot,
+};
+
+/** Les trois temps d'une mission, communs aux deux profils. */
+export const steps: HomeContent["steps"] = {
+  title: "Comment ça se passe",
+  items: [
+    {
+      title: "On fait le point",
+      body: "Une heure d'échange, puis les documents que vous avez déjà. C'est gratuit et sans engagement.",
+    },
+    {
+      title: "Vous recevez vos chiffres",
+      body: "Une restitution claire sous trois semaines. Si nous ne trouvons rien d'utile, nous vous le disons.",
+    },
+    {
+      title: "Vous choisissez la suite",
+      body: "Un suivi à l'année, une mission ponctuelle, ou rien. Le prix est fixé par écrit avant de commencer.",
+    },
+  ],
+  link: { label: "Nos principes de travail", href: "/notre-demarche" },
+};
+
+/** Réponse commune : elle parle de ce que le cabinet reçoit, et de qui. */
+export const paidBy = {
+  question: "Comment êtes-vous rémunérés ?",
+  answer:
+    "Uniquement par nos clients. Nous ne vendons aucun produit et aucun tiers ne nous verse de commission. Nos recommandations n'ont qu'un objectif : améliorer votre situation.",
+};
+
+/**
+ * Les professionnels que Vigie coordonne. Des métiers, pas des noms : ne
+ * citer une personne ou un cabinet qu'avec son accord écrit.
+ */
+export const networkPartners: HomeContent["network"]["partners"] = [
+  {
+    title: "Expert-comptable",
+    body: "Tient vos comptes et vos déclarations.",
+    icon: "line-chart",
+  },
+  {
+    title: "Avocat fiscaliste",
+    body: "Traite les questions fiscales et juridiques.",
+    icon: "scale",
+  },
+  {
+    title: "Notaire",
+    body: "Établit les actes, pour vos locaux par exemple.",
+    icon: "file-text",
+  },
+  {
+    title: "Banque",
+    body: "Étudie et finance vos projets.",
+    icon: "landmark",
+  },
+];
 
 /** Page des professionnels libéraux de santé. */
 export const liberauxSante: HomeContent = {
-  hero,
-  solutions,
-  offer,
-  needs,
-  expertise,
-  partners,
-  parentCompany,
+  hero: {
+    eyebrow: "Direction financière externalisée",
+    /** Signature du cabinet. À ne pas modifier. */
+    title: "Vous soignez. Nous veillons sur vos chiffres.",
+    body: "Un directeur financier à temps partagé pour votre activité : trésorerie, charges, locaux, retraite. Le premier diagnostic est gratuit.",
+    note: independence,
+    primaryCta: { label: "Parler de ma situation", href: "/liberaux-sante#contact" },
+    secondaryCta: { label: "Comment ça se passe", href: "/liberaux-sante#demarche" },
+  },
+  solutions: {
+    title: "Ce que nous faisons pour vous",
+    cards: [
+      {
+        title: "Trésorerie",
+        description:
+          "Un plan sur douze mois et des cotisations lissées. Fini les mauvaises surprises.",
+        icon: "wallet",
+      },
+      {
+        /* Le sujet fiscal reste celui des partenaires : ne pas le promettre. */
+        title: "Rémunération et charges",
+        description:
+          "Vos options comparées, chiffres à l'appui, avec votre expert-comptable.",
+        icon: "hand-coins",
+      },
+      {
+        title: "Locaux professionnels",
+        description:
+          "Acheter ou louer votre cabinet : combien, comment, et à quel moment.",
+        icon: "landmark",
+      },
+      {
+        title: "Retraite",
+        description:
+          "Une estimation de vos droits et de l'écart avec vos besoins futurs.",
+        icon: "compass",
+      },
+    ],
+  },
+  steps,
+  story: {
+    titleLines: ["Mon père était", "soignant libéral."],
+    body: [
+      "Il a exercé vingt ans. J'ai grandi avec les questions qu'il se posait le soir, une fois la tournée terminée, et les décisions prises faute de temps ou d'interlocuteur.",
+      "Aujourd'hui encore, je travaille dans un établissement de santé, au contact des soignants. J'ai créé Vigie pour que vous ayez enfin quelqu'un à qui poser ces questions.",
+    ],
+    cta: { label: "Découvrir le cabinet", href: "/a-propos" },
+  },
+  network: {
+    title: "Qui fait quoi autour de vous",
+    client: { title: "Vous", body: "Vous soignez, et vous décidez." },
+    vigie:
+      "Votre interlocuteur unique. Il prépare vos décisions et coordonne les autres.",
+    partners: networkPartners,
+  },
+  needs: {
+    title: "Vos questions",
+    items: [
+      {
+        question: "J'ai déjà un expert-comptable",
+        answer:
+          "Gardez-le : il tient vos comptes et vos déclarations, et c'est indispensable. Nous intervenons après. Nous lisons ces chiffres, nous les projetons et nous préparons vos décisions, en lien avec lui.",
+      },
+      {
+        question: "Combien ça coûte ?",
+        answer:
+          "Le premier diagnostic est gratuit. Ensuite, un accompagnement annuel se situe à titre indicatif entre 1 000 et 8 000 euros, selon la taille de votre cabinet. Le montant est fixé par écrit, avant toute intervention.",
+      },
+      {
+        question: "Je n'ai pas le temps",
+        answer:
+          "C'est la raison d'être du cabinet. Le diagnostic vous demande une heure d'échange et des documents que vous possédez déjà. Ensuite, le travail est de notre côté.",
+      },
+      paidBy,
+      {
+        /* Délimite par écrit le périmètre du cabinet. Ne pas la supprimer. */
+        question: "Que ne faites-vous pas ?",
+        answer:
+          "Nous ne tenons pas votre comptabilité, nous ne rédigeons pas d'actes juridiques et nous ne commercialisons aucun placement ni contrat d'assurance. Ces activités relèvent de professions réglementées, avec lesquelles nous travaillons.",
+      },
+    ],
+  },
+};
+
+/* -------------------------------------------------------------------------- */
+/* Contact de la page À propos                                                 */
+/* -------------------------------------------------------------------------- */
+
+export const contactSection = {
+  title: "Parlons de vous",
+  subtitle:
+    "Choisissez votre profil : quelques questions suffisent, et nous vous répondons sous quarante-huit heures.",
+};
+
+/* -------------------------------------------------------------------------- */
+/* Notre démarche                                                              */
+/* -------------------------------------------------------------------------- */
+
+export const expertise = {
+  title: "Nos principes",
+  intro:
+    "Quatre principes guident chacune de nos interventions, que vous dirigiez une entreprise ou un cabinet de santé.",
+  cards: [
+    {
+      icon: "users" as IconName,
+      title: "Un interlocuteur à votre niveau",
+      body: "On décide souvent seul. Nous prenons la place du directeur financier à vos côtés : quelqu'un qui connaît votre activité, pose les bonnes questions et dit clairement ce que les chiffres permettent, ou non.",
+    },
+    {
+      icon: "scale" as IconName,
+      title: "Indépendance",
+      body: "Aucun produit vendu, aucune commission versée par un tiers. Nos honoraires viennent exclusivement de nos clients.",
+    },
+    {
+      icon: "compass" as IconName,
+      title: "Une vision d'ensemble",
+      body: "Votre comptable connaît vos comptes, votre banquier vos financements, votre assureur vos contrats. Nous relions ces éléments pour vous en donner une lecture cohérente.",
+    },
+    {
+      icon: "line-chart" as IconName,
+      title: "Des chiffres, pas des intuitions",
+      body: "Tableau de bord, trésorerie projetée sur douze mois, scénarios comparés : nous vous remettons notre travail. Vous pouvez le vérifier, le contester et le conserver.",
+    },
+  ],
+};
+
+export const partners = {
+  title: "Un réseau autour de vous",
+  body: "Selon les sujets, nous travaillons avec votre expert-comptable, un avocat fiscaliste, un notaire ou votre banque. Chacun exerce son métier dans son périmètre, et vous gardez un seul interlocuteur.",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -429,62 +343,7 @@ export const news = {
  * Articles. Typé pour accueillir un CMS plus tard : remplacer ce tableau
  * par un fetch renvoyant le même type `Post` et rien d'autre ne bouge.
  */
-export const posts: Post[] = [
-  {
-    slug: "article-1",
-    title: "[TODO] Titre article 1 — 6 à 12 mots",
-    date: "2026-06-12",
-    excerpt:
-      "[TODO] Chapô article 1 — 25 à 40 mots, coupé à 3 lignes sur la carte",
-    body: [
-      "[TODO] Paragraphe 1 de l'article — 60 à 100 mots",
-      "[TODO] Paragraphe 2 de l'article — 60 à 100 mots",
-      "[TODO] Paragraphe 3 de l'article — 60 à 100 mots",
-    ],
-    cover: {
-      src: "/placeholders/article-1-800x450.svg",
-      alt: "[TODO] Description de l'image de couverture — 8 à 15 mots",
-      width: 800,
-      height: 450,
-    },
-  },
-  {
-    slug: "article-2",
-    title: "[TODO] Titre article 2 — 6 à 12 mots",
-    date: "2026-05-28",
-    excerpt:
-      "[TODO] Chapô article 2 — 25 à 40 mots, coupé à 3 lignes sur la carte",
-    body: [
-      "[TODO] Paragraphe 1 de l'article — 60 à 100 mots",
-      "[TODO] Paragraphe 2 de l'article — 60 à 100 mots",
-      "[TODO] Paragraphe 3 de l'article — 60 à 100 mots",
-    ],
-    cover: {
-      src: "/placeholders/article-2-800x450.svg",
-      alt: "[TODO] Description de l'image de couverture — 8 à 15 mots",
-      width: 800,
-      height: 450,
-    },
-  },
-  {
-    slug: "article-3",
-    title: "[TODO] Titre article 3 — 6 à 12 mots",
-    date: "2026-04-09",
-    excerpt:
-      "[TODO] Chapô article 3 — 25 à 40 mots, coupé à 3 lignes sur la carte",
-    body: [
-      "[TODO] Paragraphe 1 de l'article — 60 à 100 mots",
-      "[TODO] Paragraphe 2 de l'article — 60 à 100 mots",
-      "[TODO] Paragraphe 3 de l'article — 60 à 100 mots",
-    ],
-    cover: {
-      src: "/placeholders/article-3-800x450.svg",
-      alt: "[TODO] Description de l'image de couverture — 8 à 15 mots",
-      width: 800,
-      height: 450,
-    },
-  },
-];
+export const posts: Post[] = [];
 
 /* -------------------------------------------------------------------------- */
 /* Pages secondaires                                                          */
@@ -561,30 +420,12 @@ export const pages = {
   },
 
   approach: {
-    eyebrow: "[TODO] Eyebrow — 2 à 4 mots",
-    title: "[TODO] Titre de page — 3 à 6 mots",
-    lead: "[TODO] Chapô — 40 à 60 mots",
-    metaTitle: "[TODO] Title SEO — 50 à 60 caractères",
-    metaDescription: "[TODO] Description SEO — 150 à 160 caractères",
-    /** Étapes de la démarche, numérotées automatiquement. */
-    steps: [
-      {
-        title: "[TODO] Étape 1 — 2 à 5 mots",
-        body: ["[TODO] Paragraphe — 40 à 60 mots"],
-      },
-      {
-        title: "[TODO] Étape 2 — 2 à 5 mots",
-        body: ["[TODO] Paragraphe — 40 à 60 mots"],
-      },
-      {
-        title: "[TODO] Étape 3 — 2 à 5 mots",
-        body: ["[TODO] Paragraphe — 40 à 60 mots"],
-      },
-      {
-        title: "[TODO] Étape 4 — 2 à 5 mots",
-        body: ["[TODO] Paragraphe — 40 à 60 mots"],
-      },
-    ] as PageSection[],
+    eyebrow: "Le cabinet",
+    title: "Notre démarche",
+    lead: "Un directeur financier à temps partagé, c'est d'abord une façon de travailler : avec vos chiffres, avec vos conseils habituels, et toujours de votre côté.",
+    metaTitle: "Notre démarche",
+    metaDescription:
+      "Indépendance, vision d'ensemble, décisions chiffrées : les principes de travail du cabinet Vigie, direction financière externalisée en Alsace.",
   },
 
   faq: {
@@ -741,7 +582,7 @@ export const pages = {
           {
             kind: "text",
             value:
-              "Données collectées : les informations transmises volontairement via le formulaire de contact, à savoir nom, prénom, adresse électronique, numéro de téléphone le cas échéant, et les éléments relatifs à la situation décrite par l'utilisateur.",
+              "Données collectées : les informations transmises volontairement via le formulaire de contact, à savoir nom, prénom, adresse électronique, profession et structure d'exercice le cas échéant, tranche de chiffre d'affaires, projet, et les éléments relatifs à la situation décrite par l'utilisateur.",
           },
           {
             kind: "text",
