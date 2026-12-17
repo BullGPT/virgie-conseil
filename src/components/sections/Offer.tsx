@@ -1,43 +1,45 @@
-import Image from "next/image";
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { Card } from "@/components/ui/Card";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { HomeContent } from "@/content/site";
 
-export function Offer({ content }: { content: HomeContent["offer"] }) {
+/** Les trois temps d'une mission, dans l'ordre où le client les vit. */
+export function Offer({ content }: { content: HomeContent["steps"] }) {
   return (
     <section
-      id="offre"
-      aria-labelledby="offre-titre"
-      className="bg-surface py-20 lg:py-28"
+      id="demarche"
+      aria-labelledby="demarche-titre"
+      className="bg-mist py-14 lg:py-20"
     >
       <Container>
-        <SectionHeading
-          id="offre-titre"
-          title={content.title}
-          intro={content.intro}
-        />
+        <h2 id="demarche-titre" className="text-h2 text-ink">
+          {content.title}
+        </h2>
 
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
-          {content.cards.map((card) => (
-            <li key={card.title}>
-              <Card className="flex h-full flex-col items-center p-8 text-center">
-                <Image
-                  src={card.image.src}
-                  alt={card.image.alt}
-                  width={card.image.width}
-                  height={card.image.height}
-                  sizes="140px"
-                  /* Les illustrations portent un fond très pâle : l'arrondi
-                     évite un bord carré visible sur la carte blanche. */
-                  className="size-[140px] rounded-xl object-contain"
-                />
-                <h3 className="mt-6 text-h3 text-ink">{card.title}</h3>
-                <p className="mt-3 text-body text-ink-soft">{card.body}</p>
-              </Card>
+        <ol className="mt-8 grid gap-7 lg:mt-10 lg:grid-cols-3 lg:gap-10">
+          {content.items.map((step, index) => (
+            <li key={step.title} className="flex gap-4 lg:flex-col">
+              <span
+                aria-hidden="true"
+                className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface font-display text-h3 text-signal-600"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="text-h3 text-ink">{step.title}</h3>
+                <p className="mt-1 max-w-[44ch] text-body text-ink-soft">
+                  {step.body}
+                </p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
+
+        <Link
+          href={content.link.href}
+          className="mt-8 inline-block py-2 text-body font-medium text-signal-600 underline underline-offset-4"
+        >
+          {content.link.label}
+        </Link>
       </Container>
     </section>
   );

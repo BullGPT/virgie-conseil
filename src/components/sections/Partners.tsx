@@ -1,6 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { SectionMarker } from "@/components/ui/SectionMarker";
-import type { HomeContent } from "@/content/site";
+import { partners as content } from "@/content/site";
 
 /**
  * Bloc « écosystème ». Il remplace le carrousel de logos partenaires :
@@ -8,12 +8,12 @@ import type { HomeContent } from "@/content/site";
  * empruntés desserviraient le cabinet. Le jour où de vrais logos existent,
  * ce bloc peut redevenir un carrousel.
  */
-export function Partners({ content }: { content: HomeContent["partners"] }) {
+export function Partners() {
   return (
     <section
       id="partenaires"
       aria-labelledby="partenaires-titre"
-      className="bg-mist py-20 lg:py-28"
+      className="bg-mist py-14 lg:py-20"
     >
       <Container>
         <div className="flex flex-col items-center text-center">
