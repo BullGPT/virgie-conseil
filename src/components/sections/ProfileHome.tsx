@@ -1,25 +1,30 @@
+import type { ProfileId } from "@/content/profiles";
 import type { HomeContent } from "@/content/site";
-import { ContactSection } from "./ContactSection";
-import { Expertise } from "./Expertise";
+import { FormSection } from "./FormSection";
 import { Hero } from "./Hero";
 import { Needs } from "./Needs";
+import { Network } from "./Network";
 import { Offer } from "./Offer";
 import { ParentCompany } from "./ParentCompany";
-import { Partners } from "./Partners";
 import { Solutions } from "./Solutions";
 
 /** Page de profil : même structure pour tous, seul le contenu change. */
-export function ProfileHome({ content }: { content: HomeContent }) {
+export function ProfileHome({
+  profile,
+  content,
+}: {
+  profile: ProfileId;
+  content: HomeContent;
+}) {
   return (
     <>
       <Hero content={content.hero} />
+      <ParentCompany content={content.story} />
+      <Network content={content.network} />
       <Solutions content={content.solutions} />
-      <Offer content={content.offer} />
+      <Offer content={content.steps} />
+      <FormSection profile={profile} />
       <Needs content={content.needs} />
-      <ContactSection />
-      <Expertise content={content.expertise} />
-      <Partners content={content.partners} />
-      <ParentCompany content={content.parentCompany} />
     </>
   );
 }

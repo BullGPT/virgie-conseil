@@ -33,10 +33,10 @@
   --color-signal-600: #1f55d6;
 
   /* --- Polices ----------------------------------------------------------- */
-  /* Titres : Hind (Fontshare), utilisé en Bold. */
-  --font-display: var(--font-hind), ui-sans-serif, system-ui, sans-serif;
-  /* Texte courant : Amulya (Fontshare), utilisé en Regular. */
-  --font-sans: var(--font-amulya), ui-sans-serif, system-ui, sans-serif;
+  /* Aptos partout, titres en gras. `--font-relais` (Inter) prend le relais
+     sur les appareils qui n'ont pas Aptos, les téléphones surtout. */
+  --font-display: "Aptos", var(--font-relais), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Aptos", var(--font-relais), ui-sans-serif, system-ui, sans-serif;
 
   /* --- Échelle typographique -------------------------------------------- */
   --text-h1: clamp(2.4rem, 4vw, 3.5rem);
@@ -83,7 +83,7 @@
     color: var(--color-ink-soft);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    /* Amulya Regular : la graisse par défaut de tout le texte courant.
+    /* Regular : la graisse par défaut de tout le texte courant.
        `font-medium` (500) relève les libellés, boutons et liens de nav. */
     font-weight: 400;
     line-height: 1.65;
@@ -100,7 +100,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    /* Hind Bold. Posé ici aussi pour qu'un titre sans classe `text-h*`
+    /* Gras. Posé ici aussi pour qu'un titre sans classe `text-h*`
        n'hérite pas du Regular du body. */
     font-weight: 700;
     color: var(--color-ink);

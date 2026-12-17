@@ -4,7 +4,7 @@ import { liberauxSante } from "@/content/site";
 
 const title = "Vigie — Direction financière externalisée pour les libéraux de santé";
 const description =
-  "Vigie accompagne les professionnels libéraux de santé dans le pilotage financier de leur activité : trésorerie, charges, structuration. Audit initial gratuit.";
+  "Vigie accompagne les professionnels libéraux de santé dans le pilotage financier de leur activité : trésorerie, charges, structuration. Premier diagnostic gratuit.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function LiberauxSantePage() {
-  return <ProfileHome content={liberauxSante} />;
+  return <ProfileHome profile="liberaux-sante" content={liberauxSante} />;
 }

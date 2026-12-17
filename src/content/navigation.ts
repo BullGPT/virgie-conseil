@@ -16,11 +16,12 @@ export const navFor = (base: string | undefined): NavLink[] =>
     ? [
         { label: "Accueil", href: "/" },
         { label: "À propos", href: "/a-propos" },
+        { label: "Notre démarche", href: "/notre-demarche" },
       ]
     : [
         { label: "Accueil", href: `${base}#accueil` },
         { label: "À propos", href: "/a-propos" },
-        { label: "Notre démarche", href: `${base}#savoir-faire` },
+        { label: "Notre démarche", href: `${base}#demarche` },
         { label: "FAQ", href: `${base}#besoins` },
       ];
 

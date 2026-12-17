@@ -1,9 +1,7 @@
 import Link from "next/link";
+import { Rings } from "@/components/ui/Rings";
 import { gate, profiles } from "@/content/profiles";
 import { cn } from "@/lib/utils";
-
-/** Rayons des cercles, dans un repère de 200 unités centré sur la couture. */
-const RINGS = [14, 26, 38, 50, 62, 74, 86, 98];
 
 /**
  * Page d'entrée : une question, deux carrés. Les cercles partent de la
@@ -37,26 +35,15 @@ export default function GatePage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_14%,transparent_40%)]"
               >
-                <svg
-                  viewBox="-100 -100 200 200"
-                  focusable="false"
+                <Rings
                   className={cn(
-                    "absolute top-[22%] size-[200%] -translate-x-1/2 -translate-y-1/2 fill-none stroke-sky",
+                    "top-[22%] size-[200%]",
                     // Centre des cercles : au milieu de l'intervalle.
                     index === 0
                       ? "left-[calc(100%+4px)] sm:left-[calc(100%+6px)]"
                       : "left-[-4px] sm:left-[-6px]",
                   )}
-                >
-                  {RINGS.map((radius, ring) => (
-                    <circle
-                      key={radius}
-                      r={radius}
-                      strokeWidth={0.5}
-                      opacity={0.7 - ring * 0.07}
-                    />
-                  ))}
-                </svg>
+                />
               </span>
 
               <span className="relative font-display text-[clamp(1.0625rem,9.4cqw,2.375rem)] font-bold leading-[1.12] tracking-[-0.02em] text-balance text-white">
