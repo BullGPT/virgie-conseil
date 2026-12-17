@@ -5,25 +5,13 @@ import { Footer } from "@/components/layout/Footer";
 import { brand } from "@/content/site";
 import "./globals.css";
 
-/* Hind + Amulya viennent de Fontshare, pas de Google Fonts : les .woff2
-   sont auto-hébergés dans ./fonts et servis par next/font/local, ce qui
-   évite toute requête vers un domaine tiers au chargement.
-   Seules les graisses réellement utilisées sont embarquées. */
-
-/** Titres — Hind Bold. Sert aussi au logo et aux chiffres clés. */
-const hind = localFont({
-  src: [{ path: "./fonts/Hind-700.woff2", weight: "700", style: "normal" }],
-  variable: "--font-hind",
-  display: "swap",
-});
-
-/** Texte courant — Amulya Regular, et Medium pour les libellés et boutons. */
-const amulya = localFont({
-  src: [
-    { path: "./fonts/Amulya-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/Amulya-500.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-amulya",
+/* Le site demande Aptos (voir globals.css), affichée quand elle est installée
+   chez le visiteur. Sa licence interdit d'en héberger les fichiers : les
+   autres appareils reçoivent Inter, libre et proche, servie depuis ./fonts. */
+const inter = localFont({
+  src: "./fonts/Inter-variable.woff2",
+  weight: "100 900",
+  variable: "--font-relais",
   display: "swap",
 });
 
@@ -85,7 +73,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${amulya.variable} ${hind.variable}`}>
+    <html lang="fr" className={inter.variable}>
       <body className="bg-surface text-ink-soft antialiased">
         <script
           type="application/ld+json"
