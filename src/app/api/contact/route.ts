@@ -1,5 +1,6 @@
 import {
   hasErrors,
+  isProfileId,
   normalize,
   renderContactEmail,
   validate,
@@ -103,21 +104,18 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   }
 
-  const values = normalize(body);
-  const errors = validate(values);
+  const profile = (body as { profile?: unknown }).profile;
+  if (!isProfileId(profile)) {
+    return Response.json({ ok: false, reason: "invalid" }, { status: 400 });
+  }
+
+  const values = normalize(profile, (body as { values?: unknown }).values);
+  const errors = validate(profile, values);
   if (hasErrors(errors)) {
     return Response.json({ ok: false, reason: "invalid", errors }, { status: 400 });
   }
 
-  const source =
-    typeof (body as { source?: unknown }).source === "string"
-      ? (body as { source: string }).source.slice(0, 200)
-      : "inconnue";
-
-  const email = renderContactEmail(values, {
-    submittedAt: new Date(),
-    source,
-  });
+  const email = renderContactEmail(profile, values, new Date());
 
   try {
     await sendEmail({ ...email, replyTo: values.email });
